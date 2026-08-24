@@ -1,131 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Code NAMMA</title>
+    <title>Code NAMMA</title>
 
-  <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
+  <body>
+    <header class="site-header">
+      <nav class="nav-container">
+        <div class="nav-group nav-left">
+          <a href="#home" class="logo"> CODE NAMMA </a>
 
-  <header class="site-header">
-    <nav class="nav-container">
+          <button class="nav-link theme-toggle" id="themeToggle" type="button">
+            DARK MODE
+          </button>
+        </div>
 
-      <div class="nav-group nav-left">
-        <a href="#home" class="logo">
-          CODE NAMMA
-        </a>
+        <div class="nav-group nav-right">
+          <button
+            class="nav-link menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            MENU
+          </button>
 
-        <button
-          class="nav-link theme-toggle"
-          id="themeToggle"
-          type="button"
-        >
-          DARK MODE
-        </button>
-      </div>
+          <button class="nav-link contact-open" id="contactOpen" type="button">
+            LET'S TALK!
+          </button>
+        </div>
+      </nav>
+    </header>
 
-      <div class="nav-group nav-right">
+    <div class="cursor-follower-video-container">
+      <video autoplay loop muted playsinline src="videos/WhatsApp Video 2026-08-13 at 1.19.09 PM.mp4"></video>
+    </div>
 
-        <button
-          class="nav-link menu-toggle"
-          id="menuToggle"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-        >
-          MENU
-        </button>
+    <main>
+      <section class="hero" id="home">
+        <h1 class="hero-title">
+          <span>WE THINK</span>
+          <span>CRAFT AND</span>
+          <span>DESIGN</span>
+        </h1>
+      </section>
 
-        <button
-          class="nav-link contact-open"
-          id="contactOpen"
-          type="button"
-        >
-          LET'S TALK!
-        </button>
+      <section class="showreel">
+        <div class="vimeo-fullwidth">
+          <iframe
+            src="https://player.vimeo.com/video/1127104834?background=1&badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1"
+            allow="
+              autoplay;
+              fullscreen;
+              picture-in-picture;
+              clipboard-write;
+              encrypted-media;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Showreel Namma EN"
+          >
+          </iframe>
+        </div>
+      </section>
+    </main>
 
-      </div>
+    <script>
+      const menuItem = document.querySelector("#menuToggle");
+      const talkItem = document.querySelector("#contactOpen");
 
-    </nav>
-  </header>
+      if (menuItem) {
+        menuItem.addEventListener("mouseenter", () => {
+          menuItem.textContent = "OPEN";
+        });
 
-
-  <main>
-
-    <section class="hero" id="home">
-
-      <h1 class="hero-title">
-        <span>WE THINK</span>
-        <span>CRAFT AND</span>
-        <span>DESIGN</span>
-      </h1>
-
-    </section>
-
-
-    <section class="showreel">
-
-      <div class="vimeo-fullwidth">
-
-        <iframe
-          src="https://player.vimeo.com/video/1127104834?background=1&badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1"
-          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          title="Showreel Namma EN">
-        </iframe>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <script>
-
-    const menuItem = document.querySelector("#menuToggle");
-    const talkItem = document.querySelector("#contactOpen");
-
-    if (menuItem) {
-
-      menuItem.addEventListener("mouseenter", () => {
-        menuItem.textContent = "OPEN";
-      });
-
-      menuItem.addEventListener("mouseleave", () => {
-        menuItem.textContent = "MENU";
-      });
-
-    }
-
-    if (talkItem) {
-
-      talkItem.addEventListener("mouseenter", () => {
-        talkItem.textContent = "CONTACT US";
-      });
-
-      talkItem.addEventListener("mouseleave", () => {
-        talkItem.textContent = "LET'S TALK!";
-      });
-
-    }
-
-    let changeTheme = document.getElementById("themeToggle");
-
-    changeTheme.addEventListener("click", () => {
-      document.body.classList.toggle("dark-theme");
-      if (document.body.classList.contains("dark-theme")) {
-        changeTheme.textContent = "LIGHT MODE";
-      } else {
-        changeTheme.textContent = "DARK MODE";
+        menuItem.addEventListener("mouseleave", () => {
+          menuItem.textContent = "MENU";
+        });
       }
-    });
 
-  </script>
+      if (talkItem) {
+        talkItem.addEventListener("mouseenter", () => {
+          talkItem.textContent = "CONTACT US";
+        });
 
-</body>
+        talkItem.addEventListener("mouseleave", () => {
+          talkItem.textContent = "LET'S TALK!";
+        });
+      }
+
+      let changeTheme = document.getElementById("themeToggle");
+
+      changeTheme.addEventListener("click", () => {
+        document.body.classList.toggle("dark-theme");
+        if (document.body.classList.contains("dark-theme")) {
+          changeTheme.textContent = "LIGHT MODE";
+        } else {
+          changeTheme.textContent = "DARK MODE";
+        }
+      });
+
+      const follower = document.querySelector(
+        ".cursor-follower-video-container",
+      );
+      let mouseX = 0;
+      let mouseY = 0;
+      let currentX = 0;
+      let currentY = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animateFollower() {
+        const speed = 0.1;
+        currentX += (mouseX - currentX) * speed;
+        currentY += (mouseY - currentY) * speed;
+
+        follower.style.transform = `translate3d(calc(${currentX}px + 15px), calc(${currentY}px + 15px), 0)`;
+
+        requestAnimationFrame(animateFollower);
+      }
+      animateFollower();
+    </script>
+  </body>
 </html>

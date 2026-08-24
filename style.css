@@ -73,7 +73,7 @@ a {
 
 .site-header {
   width: 100%;
-  padding: 24px 40px;
+  padding: 24px 5px 0 0;
 }
 
 .nav-container {
@@ -92,10 +92,12 @@ a {
 }
 
 .nav-left {
+  padding-left: 29px;
   gap: 100px;
 }
 
 .nav-right {
+  padding-right: 29px;
   gap: 170px;
 }
 
@@ -126,6 +128,22 @@ a {
   cursor: pointer;
 
   white-space: nowrap;
+}
+
+.cursor-follower-video-container {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: auto;
+  will-change: transform;
+}
+.cursor-follower-video-container video {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
 
 /* =========================
