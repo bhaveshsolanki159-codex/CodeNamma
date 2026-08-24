@@ -42,6 +42,26 @@
       <video autoplay loop muted playsinline src="videos/WhatsApp Video 2026-08-13 at 1.19.09 PM.mp4"></video>
     </div>
 
+    <!-- Menubar Overlay-->
+
+    <div
+      class="menubar-overlay-container"
+      id="menuOverlay"
+      aria-hidden="true"
+    >
+      <div class="menubar_left_content">
+        <div class="menubar_item">HOME</div>
+        <div class="menubar_item">WORK</div>
+        <div class="menubar_item">SERVICES</div>
+        <div class="menubar_item">APPROACH</div>
+      </div>
+      <div class="menubar_right_content">
+        <div class="menubar_item">STUDIO</div>
+        <div class="menubar_item">PLANS</div>
+        <div class="menubar_item">NEWS</div>
+      </div>
+    </div>
+
     <main>
       <section class="hero" id="home">
         <h1 class="hero-title">
@@ -77,11 +97,25 @@
 
       if (menuItem) {
         menuItem.addEventListener("mouseenter", () => {
-          menuItem.textContent = "OPEN";
+          menuItem.textContent = document.body.classList.contains("menu-open")
+            ? "CLOSE"
+            : "OPEN";
         });
 
         menuItem.addEventListener("mouseleave", () => {
-          menuItem.textContent = "MENU";
+          menuItem.textContent = document.body.classList.contains("menu-open")
+            ? "CLOSE"
+            : "MENU";
+        });
+
+        menuItem.addEventListener("click", () => {
+          const isOpen = document.body.classList.toggle("menu-open");
+          const menuOverlay = document.querySelector("#menuOverlay");
+
+          menuItem.textContent = isOpen ? "CLOSE" : "MENU";
+          menuItem.setAttribute("aria-expanded", String(isOpen));
+          menuItem.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+          menuOverlay.setAttribute("aria-hidden", String(!isOpen));
         });
       }
 

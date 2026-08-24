@@ -33,6 +33,11 @@
   --text: #111111;
   --muted: #999999;
   --border: #2a2a2a;
+  --page-gutter: clamp(16px, 4vw, 56px);
+  --display-size: clamp(48px, 7vw, 140px);
+  --display-scale-y: 1;
+  --display-line-height: 1.02;
+  --display-letter-spacing: -0.035em;
 }
 
 .dark-theme {
@@ -73,7 +78,7 @@ a {
 
 .site-header {
   width: 100%;
-  padding: 24px 5px 0 0;
+  padding: 24px 0 0;
 }
 
 .nav-container {
@@ -84,6 +89,8 @@ a {
   justify-content: space-between;
 
   position: fixed;
+  z-index: 20;
+  padding-inline: var(--page-gutter);
 }
 
 .nav-group {
@@ -92,13 +99,122 @@ a {
 }
 
 .nav-left {
-  padding-left: 29px;
+  padding-left: 0;
   gap: 100px;
 }
 
 .nav-right {
-  padding-right: 29px;
+  padding-right: 0;
   gap: 170px;
+}
+
+.menubar-overlay-container {
+  background-color: var(--background);
+  color: var(--text);
+  width: auto;
+  max-width: 100vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px var(--page-gutter) max(8vh, 48px);
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: perspective(1400px) rotateY(-88deg);
+  transition:
+    opacity 450ms ease,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 650ms;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: clamp(12px, 3vw, 40px);
+}
+
+.menubar-overlay-container::before {
+  content: "SELECT YOUR NEXT MOVE";
+  position: absolute;
+  top: 120px;
+  left: var(--page-gutter);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.menu-open .menubar-overlay-container {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: perspective(1400px) rotateY(0deg);
+}
+
+.menubar_left_content,
+.menubar_right_content {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.menubar-overlay-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.menubar_right_content {
+  align-items: flex-start;
+}
+
+.menubar_item {
+  font-family: "Mixtape Extra Condensed", sans-serif;
+  font-size: var(--display-size);
+  font-weight: 800;
+  line-height: var(--display-line-height);
+  letter-spacing: var(--display-letter-spacing);
+  max-width: 100%;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-32px) scaleY(var(--display-scale-y));
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+.menu-open .menubar_item {
+  opacity: 1;
+  transform: translateX(0) scaleY(var(--display-scale-y));
+  transition:
+    opacity 350ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease;
+}
+
+.menu-open .menubar_item:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+.menu-open .menubar_item:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+.menu-open .menubar_item:nth-child(4) {
+  transition-delay: 210ms;
+}
+
+.menubar_item:hover {
+  color: var(--muted);
+  transform: translateX(10px) scaleY(var(--display-scale-y));
+}
+
+.menubar_right_content .menubar_item:hover {
+  transform: translateX(10px) scaleY(var(--display-scale-y));
 }
 
 .logo {
@@ -158,24 +274,24 @@ a {
   align-items: center;
   justify-content: center;
 
-  padding: 80px 40px;
+  padding: 80px var(--page-gutter);
 }
 
 .hero-title {
   width: 100%;
-  max-width: 1500px;
+  max-width: min(1500px, 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: 0;
   font-family: "Mixtape Extra Condensed", sans-serif;
-  font-size: clamp(80px, 8vw, 200px);
+  font-size: clamp(72px, 12vw, 220px);
   font-weight: 800;
-  line-height: 0.78;
+  line-height: 0.82;
   letter-spacing: -0.035em;
   text-align: center;
   text-transform: uppercase;
-  transform: scaleY(1.7);
+  transform: scaleY(1.08);
 }
 
 .hero-title span {
@@ -200,10 +316,10 @@ a {
 .vimeo-fullwidth {
   position: relative;
 
-  width: calc(100% - 40px);
+  width: calc(100% - (var(--page-gutter) * 2));
   height: 100vh;
 
-  margin: 5vh 20px;
+  margin: 5vh var(--page-gutter);
 
   overflow: hidden;
 
@@ -231,7 +347,7 @@ a {
 
 @media (max-width: 1000px) {
   .site-header {
-    padding: 22px 28px;
+    padding: 22px 0 0;
   }
 
   .nav-left {
@@ -243,11 +359,11 @@ a {
   }
 
   .hero {
-    padding: 70px 28px;
+    padding: 70px var(--page-gutter);
   }
 
   .hero-title {
-    font-size: clamp(70px, 13vw, 150px);
+    font-size: clamp(70px, 15vw, 180px);
   }
 }
 
@@ -256,8 +372,12 @@ a {
    ========================= */
 
 @media (max-width: 600px) {
+  :root {
+    --display-size: clamp(44px, 13vw, 76px);
+  }
+
   .site-header {
-    padding: 18px 20px;
+    padding: 18px 0 0;
   }
 
   .nav-container {
@@ -265,11 +385,13 @@ a {
   }
 
   .nav-left {
-    gap: 25px;
+    gap: clamp(12px, 5vw, 25px);
+    padding-left: 0;
   }
 
   .nav-right {
-    gap: 25px;
+    gap: clamp(12px, 5vw, 25px);
+    padding-right: 0;
   }
 
   .logo,
@@ -278,21 +400,40 @@ a {
   }
 
   .hero {
-    min-height: calc(100vh - 60px);
+    min-height: calc(100svh - 60px);
 
-    padding: 50px 20px;
+    padding: 50px var(--page-gutter);
   }
 
   .hero-title {
-    font-size: clamp(55px, 16vw, 100px);
-
+    font-size: clamp(54px, 18vw, 110px);
     line-height: 0.82;
-
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
   }
 
   .vimeo-fullwidth {
-    height: 70vh;
+    height: 70svh;
+  }
+
+  .menubar-overlay-container {
+    align-items: start;
+    gap: 16px;
+    padding: 110px var(--page-gutter) max(50px, env(safe-area-inset-bottom));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menubar-overlay-container::before {
+    top: 90px;
+    left: var(--page-gutter);
+  }
+
+  .menubar_item {
+    font-size: var(--display-size);
+    white-space: nowrap;
+  }
+
+  .menubar_right_content {
+    margin-top: 28px;
   }
 }
 
@@ -301,29 +442,48 @@ a {
    ========================= */
 
 @media (max-width: 400px) {
+  :root {
+    --display-size: clamp(38px, 12vw, 56px);
+  }
+
   .site-header {
-    padding: 16px;
+    padding: 16px 0 0;
   }
 
   .nav-left {
-    gap: 15px;
+    gap: 10px;
   }
 
   .nav-right {
-    gap: 15px;
+    gap: 10px;
+  }
+
+  .logo,
+  .nav-link {
+    font-size: 11px;
   }
 
   .hero {
-    padding: 40px 15px;
+    padding: 40px var(--page-gutter);
   }
 
   .hero-title {
-    font-size: 52px;
-
-    line-height: 0.85;
+    font-size: clamp(48px, 17vw, 72px);
   }
 
   .vimeo-fullwidth {
-    height: 60vh;
+    height: 60svh;
+  }
+
+  .menubar-overlay-container {
+    padding-inline: var(--page-gutter);
+  }
+
+  .menubar-overlay-container::before {
+    left: var(--page-gutter);
+  }
+
+  .menubar_item {
+    font-size: var(--display-size);
   }
 }
