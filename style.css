@@ -356,6 +356,22 @@ body.menu-open {
     overflow:hidden;
     border-radius:10px;
     position:relative;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease, transform .25s ease;
+}
+
+.preview.is-visible{
+    opacity:1;
+    visibility:visible;
+}
+
+.preview video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    background:#111;
 }
 
 .preview img{

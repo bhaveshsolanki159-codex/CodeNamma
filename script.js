@@ -175,34 +175,37 @@ playground_text.addEventListener("mouseleave",(e) =>{
     portfolio.style.left = `${e.clientX}px`
     portfolio.style.opacity = "0"
 })
-const titles = document.querySelectorAll(".services h1");
-const preview = document.getElementById("previewImg");
+
+const serviceTitles = document.querySelectorAll(".services h1");
 const previewBox = document.querySelector(".preview");
+const previewVideo = previewBox ? previewBox.querySelector("video") : null;
 
-titles.forEach(title => {
+if (previewBox && previewVideo) {
+    serviceTitles.forEach((title) => {
+        title.addEventListener("mouseenter", () => {
+            serviceTitles.forEach((t) => t.classList.remove("active"));
+            title.classList.add("active");
 
-    title.addEventListener("mouseenter", () => {
+            const videoSrc = title.dataset.video;
+            if (!videoSrc) return;
 
-        titles.forEach(t => t.classList.remove("active"));
-        title.classList.add("active");
+            previewVideo.src = videoSrc;
+            previewVideo.load();
+            previewBox.classList.add("is-visible");
+            previewVideo.play().catch(() => {});
+        });
 
-        preview.style.opacity = "0";
-
-        setTimeout(() => {
-            preview.src = title.dataset.img;
-            preview.style.opacity = "0.5";
-        }, 180);
-
+        title.addEventListener("mouseleave", () => {
+            title.classList.remove("active");
+            previewBox.classList.remove("is-visible");
+            previewVideo.pause();
+        });
     });
 
-});
+    document.addEventListener("mousemove", (e) => {
+        const x = (e.clientX - window.innerWidth / 2) / 40;
+        const y = (e.clientY - window.innerHeight / 2) / 40;
 
-/* Premium mouse-follow effect */
-
-document.addEventListener("mousemove",(e)=>{
-
-    const x=(e.clientX-window.innerWidth/2)/40;
-    const y=(e.clientY-window.innerHeight/2)/40;
-
-    previewBox.style.transform=`translate(${x}px,${y}px)`;
-});
+        previewBox.style.transform = `translate(${x}px, ${y}px)`;
+    });
+}
